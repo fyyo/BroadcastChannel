@@ -1,7 +1,7 @@
 ---
 import List from '../components/list.astro'
 import { getChannelInfo } from '../lib/telegram'
-import { getChannels } from '../lib/env'
+import { getChannels, getEnv } from '../lib/env'
 import dayjs from '../lib/dayjs'
 
 const channels = getChannels(import.meta.env, Astro)
@@ -9,10 +9,14 @@ const channelInfos = await Promise.all(channels.map(channel => getChannelInfo(As
 
 const posts = channelInfos.flatMap(info => info.posts).sort((a, b) => dayjs(b.datetime).unix() - dayjs(a.datetime).unix())
 
+// 从环境变量获取网站标题和描述，如果没有设置则使用默认值
+const siteTitle = getEnv(import.meta.env, Astro, 'SITE_TITLE') || 'All Channels'
+const siteDescription = getEnv(import.meta.env, Astro, 'SITE_DESCRIPTION') || 'Posts from all channels'
+
 const channel = {
   posts,
-  title: 'All Channels',
-  description: 'Posts from all channels',
+  title: siteTitle,
+  description: siteDescription,
   avatar: '',
 }
 ---

@@ -68,8 +68,19 @@
 
 ### Docker
 
-1. `docker pull ghcr.io/ccbikai/broadcastchannel:main`
-2. `docker run -d --name broadcastchannel -p 4321:4321 -e CHANNELS=miantiao_me ghcr.io/ccbikai/broadcastchannel:main`
+1. `docker pull ghcr.io/yjc562/broadcastchannel:main`
+2. 单频道部署：
+   ```bash
+   docker run -d --name broadcastchannel -p 4321:4321 -e CHANNELS=miantiao_me ghcr.io/yjc562/broadcastchannel:main
+   ```
+3. 多频道部署：
+   ```bash
+   docker run -d --name broadcastchannel -p 4321:4321 \
+     -e CHANNELS=channel1,channel2,channel3 \
+     -e LOCALES=zh-cn,zh-cn,zh-cn \
+     -e TIMEZONES=Asia/Shanghai,Asia/Shanghai,Asia/Shanghai \
+     ghcr.io/yjc562/broadcastchannel:main
+   ```
 
 ### Serverless
 
@@ -90,6 +101,10 @@ CHANNELS=channel1,channel2
 ## 对应的语言和时区设置，使用逗号分隔。
 LOCALES=zh-cn,zh-cn
 TIMEZONES=Asia/Shanghai,Asia/Shanghai
+
+## 网站标题和描述（可选，不设置则使用默认值）
+SITE_TITLE=我的多频道聚合站
+SITE_DESCRIPTION=多个 Telegram 频道内容聚合
 
 ## 社交媒体用户名
 TELEGRAM=ccbikai

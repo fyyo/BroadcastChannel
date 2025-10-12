@@ -68,8 +68,19 @@ For detailed tutorials, see [Deploy your Astro site](https://docs.astro.build/en
 
 ### Docker
 
-1. `docker pull ghcr.io/ccbikai/broadcastchannel:main`
-2. `docker run -d --name broadcastchannel -p 4321:4321 -e CHANNELS=miantiao_me ghcr.io/ccbikai/broadcastchannel:main`
+1. `docker pull ghcr.io/yjc562/broadcastchannel:main`
+2. Single channel deployment:
+   ```bash
+   docker run -d --name broadcastchannel -p 4321:4321 -e CHANNELS=miantiao_me ghcr.io/yjc562/broadcastchannel:main
+   ```
+3. Multiple channels deployment:
+   ```bash
+   docker run -d --name broadcastchannel -p 4321:4321 \
+     -e CHANNELS=channel1,channel2,channel3 \
+     -e LOCALES=zh-cn,zh-cn,zh-cn \
+     -e TIMEZONES=Asia/Shanghai,Asia/Shanghai,Asia/Shanghai \
+     ghcr.io/yjc562/broadcastchannel:main
+   ```
 
 ### Serverless
 
@@ -90,6 +101,10 @@ CHANNELS=channel1,channel2
 ## Corresponding language and timezone settings, separated by commas.
 LOCALES=en,en
 TIMEZONES=America/New_York,America/New_York
+
+## Site title and description (optional, uses default values if not set)
+SITE_TITLE=My Multi-Channel Hub
+SITE_DESCRIPTION=Aggregated content from multiple Telegram channels
 
 ## Social media usernames
 TELEGRAM=ccbikai
